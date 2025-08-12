@@ -76,3 +76,19 @@ stages:
       hash: md5
       md5: be6d9721273763846083c71e1f18b058
       size: 720147
+  modelevaluation:
+    cmd: python src/modelevaluation.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: be6d9721273763846083c71e1f18b058
+      size: 720147
+    - path: src/modelevaluation.py
+      hash: md5
+      md5: 25ebe0021168442e4f6492eda7e50c13
+      size: 4637
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: abba219d58644dde3de017d8eedbd8b8
+      size: 145
