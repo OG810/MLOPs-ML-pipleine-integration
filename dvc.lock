@@ -16,3 +16,63 @@ stages:
       md5: 1a287d34dc172d9f950c03dae35f7e73.dir
       size: 484846
       nfiles: 2
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 1a287d34dc172d9f950c03dae35f7e73.dir
+      size: 484846
+      nfiles: 2
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 6f87a6543fd259ee4d9aa27a224ecf4c
+      size: 3971
+    outs:
+    - path: data/interim
+      hash: md5
+      md5: d99be5cb2b019d747166f90739fa6d08.dir
+      size: 260073
+      nfiles: 2
+  featureengineering:
+    cmd: python src/featureengineering.py
+    deps:
+    - path: data/interim
+      hash: md5
+      md5: d99be5cb2b019d747166f90739fa6d08.dir
+      size: 260073
+      nfiles: 2
+    - path: src/featureengineering.py
+      hash: md5
+      md5: a7b7b07ed7f3985eca978ef4a9f0b6c7
+      size: 3907
+    params:
+      params.yaml:
+        featureengineering.max_features: 35
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: a8c07e8093dadb60b7a4d952b7a27628.dir
+      size: 834750
+      nfiles: 2
+  modelbuilding:
+    cmd: python src/modelbuilding.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: a8c07e8093dadb60b7a4d952b7a27628.dir
+      size: 834750
+      nfiles: 2
+    - path: src/modelbuilding.py
+      hash: md5
+      md5: 14fbd702a0e002cfd15f857d5f553603
+      size: 4420
+    params:
+      params.yaml:
+        modelbuilding.n_estimators: 22
+        modelbuilding.random_state: 2
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: be6d9721273763846083c71e1f18b058
+      size: 720147
