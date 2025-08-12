@@ -1,0 +1,18 @@
+schema: '2.0'
+stages:
+  dataingestion:
+    cmd: python src/dataingestion.py
+    deps:
+    - path: src/dataingestion.py
+      hash: md5
+      md5: f3809fc48e31f64e3a94d89cbba91b9a
+      size: 3868
+    params:
+      params.yaml:
+        dataingestion.test_size: 0.2
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 1a287d34dc172d9f950c03dae35f7e73.dir
+      size: 484846
+      nfiles: 2
