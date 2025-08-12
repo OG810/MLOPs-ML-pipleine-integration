@@ -1,7 +1,44 @@
-params:
-- dvclive/params.yaml
-metrics:
-- dvclive/metrics.json
-plots:
-- dvclive/plots/metrics:
-    x: step
+
+stages:
+  dataingestion:
+    cmd: python src/dataingestion.py
+    deps:
+    - src/dataingestion.py
+    params:
+    - dataingestion.test_size
+    outs:
+    - data/raw
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - data/raw
+    - src/preprocessing.py
+    outs:
+    - data/interim
+  featureengineering:
+    cmd: python src/featureengineering.py
+    deps:
+    - data/interim
+    - src/featureengineering.py
+    params:
+    - featureengineering.max_features
+    outs:
+    - data/processed
+  modelbuilding:
+    cmd: python src/modelbuilding.py
+    deps:
+    - data/processed
+    - src/modelbuilding.py
+    params:
+    - modelbuilding.n_estimators
+    - modelbuilding.random_state
+    outs:
+    - models/model.pkl
+  modelevaluation:
+    cmd: python src/modelevaluation.py
+    deps:
+    - models/model.pkl
+    - src/modelevaluation.py
+    metrics:
+    - reports/metrics.json
+

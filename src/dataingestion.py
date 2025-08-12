@@ -14,13 +14,13 @@ os.makedirs(log_dir, exist_ok=True)
 
 
 # logging configuration
-logger = logging.getLogger('data_ingestion')
+logger = logging.getLogger('dataingestion')
 logger.setLevel('DEBUG')
 
 console_handler = logging.StreamHandler()
 console_handler.setLevel('DEBUG')
 
-log_file_path = os.path.join(log_dir, 'data_ingestion.log')
+log_file_path = os.path.join(log_dir, 'dataingestion.log')
 file_handler = logging.FileHandler(log_file_path)
 file_handler.setLevel('DEBUG')
 
@@ -90,7 +90,7 @@ def save_data(train_data: pd.DataFrame, test_data: pd.DataFrame, data_path: str)
 def main():
     try:
         params = load_params(params_path='params.yaml')
-        test_size = params['data_ingestion']['test_size']
+        test_size = params['dataingestion']['test_size']
         # test_size = 0.2
         data_path = 'https://raw.githubusercontent.com/vikashishere/Datasets/main/spam.csv'
         df = load_data(data_url=data_path)
